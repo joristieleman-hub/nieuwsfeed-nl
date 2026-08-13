@@ -1,0 +1,119 @@
+# Thema's, clustering-instructie en selectiecriteria voor de nieuwsfeed
+# van Stichting Weerbare Democratie
+#
+# Elk thema heeft een "description": een korte omschrijving in lopende tekst
+# (geen losse keywords) waarmee het artikel semantisch wordt vergeleken.
+# "keywords" zijn optioneel en dienen alleen als extra signaal, niet als harde filter.
+# "weight" bepaalt hoe zwaar dit thema meetelt in de sortering (hoger = prioriteit).
+
+categories:
+  rechtsstaat:
+    weight: 1.5
+    description: >
+      Machtenscheiding, checks and balances, onafhankelijke rechtspraak, grondwet,
+      grondrechten, persvrijheid, kiesrecht, verkiezingsintegriteit, desinformatie
+      die de rechtsstaat ondermijnt, Raad van State, Hoge Raad, rechterlijke
+      onafhankelijkheid, ombudsman, corruptie, machtsmisbruik door de overheid.
+    keywords:
+      - rechtsstaat
+      - grondwet
+      - machtenscheiding
+      - Raad van State
+      - Hoge Raad
+      - persvrijheid
+      - kiesrecht
+      - ombudsman
+      - grondrechten
+
+  extreemrechts:
+    weight: 1.3
+    description: >
+      Extreemrechtse en radicaal-rechtse politiek, populisme, nationalisme,
+      identitaire bewegingen, antidemocratische retoriek, autoritarisme,
+      illiberale democratie, complottheorieën, polarisatie, desinformatiecampagnes.
+    keywords:
+      - extreemrechts
+      - radicaal-rechts
+      - populisme
+      - PVV
+      - FvD
+      - JA21
+      - AfD
+      - nationalisme
+      - complottheorie
+      - polarisatie
+
+  politiek_algemeen:
+    weight: 1.0
+    description: >
+      Algemene politieke ontwikkelingen: kabinetsformatie, coalitievorming,
+      Kamerdebatten, wetsvoorstellen, grondwetswijzigingen, Europese Unie en
+      Europees Parlement, referenda.
+    keywords:
+      - kabinet
+      - coalitie
+      - formatie
+      - Kamerdebat
+      - motie
+      - Europese Unie
+      - EU-verkiezingen
+      - referendum
+
+  economie_geopolitiek:
+    weight: 1.0
+    description: >
+      Grote economische gebeurtenissen en geopolitieke ontwikkelingen: economische
+      crisis, inflatie, recessie, begroting, staatsschuld, sancties, oorlog,
+      energiecrisis, klimaatcrisis, migratie en asielbeleid.
+    keywords:
+      - economische crisis
+      - inflatie
+      - recessie
+      - begroting
+      - staatsschuld
+      - sancties
+      - oorlog
+      - energiecrisis
+      - migratie
+      - asielbeleid
+
+# Onderwerpen die altijd worden uitgesloten, ongeacht score
+exclude:
+  - sport
+  - voetbal
+  - showbizz
+  - entertainment
+
+# Clustering: gebeurt nu ín dezelfde classificatie-call, niet als losse
+# rekenstap (TF-IDF/Jaccard) achteraf. Het model krijgt deze instructie
+# samen met de thema-beschrijvingen en geeft elk artikel een story_id terug.
+clustering:
+  instruction: >
+    Ken elk artikel een 'story_id' toe: een korte snake_case sleutel die de
+    onderliggende gebeurtenis identificeert (bijv. "kabinet_raad_van_state").
+    Artikelen die over dezelfde gebeurtenis of hetzelfde ontwikkelende verhaal
+    gaan — ook als bronnen het anders verwoorden, andere details benadrukken
+    of een andere invalshoek kiezen — krijgen dezelfde story_id. Artikelen over
+    duidelijk verschillende gebeurtenissen krijgen een verschillende story_id,
+    ook als ze hetzelfde thema delen. Een artikel zonder gerelateerde andere
+    artikelen krijgt een eigen unieke story_id.
+  max_days_apart: 7  # richtlijn voor het model: behandel artikelen ouder dan dit als apart verhaal, tenzij expliciet een vervolg
+
+# Instellingen voor de selectiemethode
+settings:
+  # LLM-relevantiescore (0-10) waaronder een artikel wordt genegeerd
+  relevance_threshold: 5
+
+  # Ophaalvenster: artikelen ouder dan dit worden niet eens opgehaald/beoordeeld
+  window_days: 7
+
+  # Impactlabel op basis van aantal unieke bronnen in een gevormd verhaal-cluster
+  impact_labels:
+    hoog: 4      # 4 of meer bronnen over dezelfde story_id
+    midden: 2    # 2-3 bronnen
+
+  # Model voor classificatie + clustering in de GitHub-pipeline (Haiku is
+  # voldoende en goedkoop voor deze taak). De zelfstandige artefact-variant
+  # gebruikt altijd claude-sonnet-4-6, zoals dat is voorgeschreven voor
+  # API-aanroepen vanuit een artefact.
+  llm_model: "claude-haiku-4-5-20251001"

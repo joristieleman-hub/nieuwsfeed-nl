@@ -1,0 +1,34 @@
+# RSS-bronnenlijst — Stichting Weerbare Democratie
+# Bron: rss-bronnen-weerbare-democratie.md (eerder gesprek in dit project)
+# Los bestand zodat je bronnen kunt toevoegen/verwijderen zonder de pipeline aan te raken.
+
+sources:
+  - name: "NOS.nl"
+    rss: "https://feeds.nos.nl/nosnieuwsalgemeen"
+
+  - name: "NRC"
+    rss: "https://www.nrc.nl/rss/"
+
+  - name: "de Volkskrant"
+    rss: "https://www.volkskrant.nl/voorpagina/rss.xml"
+
+  - name: "Trouw"
+    rss: "https://www.trouw.nl/rss.xml"
+
+  - name: "RTL Nieuws"
+    rss: "https://www.rtl.nl/service/rss/rtlnieuws/index.xml"
+
+  - name: "AD"
+    rss: "https://www.ad.nl/home/rss.xml"
+
+  - name: "Follow the Money"
+    rss: "https://www.ftm.nl/feed/"
+
+  - name: "De Correspondent"
+    rss: "https://decorrespondent.nl/rss"
+
+  - name: "Elsevier Weekblad"
+    rss: "https://www.elsevierweekblad.nl/feed/"
+
+  - name: "Nieuwsuur"
+    rss: "https://feeds.nos.nl/nieuwsuuralgemeen"
